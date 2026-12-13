@@ -1,0 +1,6 @@
+{
+  "name": "Logo 芯商城 | 科技与半导体移动商城",
+  "description": "基于指示图复刻的移动端登录鉴权与高科技半导体数码商城App，包含芯片选型、产品中心、参数配置、购物车、企业结算及3D标识中心。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
