@@ -28,9 +28,9 @@ export default function App() {
     phone: string;
     email: string;
   } | null>({
-    name: '智臻源会员',
-    phone: '188 0000 0000',
-    email: '18800000000@gmail.com',
+    name: '郭*怡',
+    phone: '198****1470',
+    email: '198****1470@yilongai.org',
   });
 
   const [deviceFrame, setDeviceFrame] = useState<'iphone' | 'responsive'>('iphone');
@@ -94,9 +94,9 @@ export default function App() {
               onClick={() => {
                 if (!currentUser) {
                   setCurrentUser({
-                    name: '智臻源会员',
-                    phone: '188 0000 0000',
-                    email: '18800000000@gmail.com',
+                    name: '郭*怡',
+                    phone: '198****1470',
+                    email: '198****1470@yilongai.org',
                   });
                 }
                 setAppMode('mall');

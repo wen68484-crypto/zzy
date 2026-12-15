@@ -83,3 +83,39 @@ export interface UserProfile {
   points: number;
   couponsCount: number;
 }
+
+export type OrderStatusFilter = '全部' | '待发货' | '待收货' | '交易完成' | '交易失败';
+export type CartCurrencyFilter = '金元宝' | '现金' | '金元宝/现金';
+export type AllCategoryFilter = '全部' | '商品' | '日化用品' | '奖励商品';
+
+export interface IngotLedgerEntry {
+  id: string;
+  title: string;
+  date: string;
+  monthLabel: string;
+  amount: number; // positive = gained, negative = spent
+  balanceAfter: number;
+  type: 'earned' | 'spent';
+}
+
+export interface MallOrderRecord {
+  id: string;
+  product: Product;
+  skuName: string;
+  quantity: number;
+  total: number;
+  status: Exclude<OrderStatusFilter, '全部'>;
+  createdAt?: string;
+}
+
+export type MallSubPage =
+  | 'ingotExchange'
+  | 'ingotRecords'
+  | 'allCategories'
+  | 'favorites'
+  | 'orders'
+  | 'confirmOrder'
+  | 'addressList'
+  | 'addressForm'
+  | null;
+

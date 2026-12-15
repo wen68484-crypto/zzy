@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { LIGHT_HERO_COMMERCE_IMG } from '../data/mockProducts';
 import { BrandLogo } from './BrandLogo';
+import { ButtonBgMotif } from './TitaniumIcons';
 
 export type AuthScreenType =
   | 'login'
@@ -362,7 +363,7 @@ export const AuthFlowManager: React.FC<AuthFlowManagerProps> = ({
                   </span>
                 </div>
 
-                {/* Submit Button with subtle gradient shimmer */}
+                {/* Submit Button with subtle gradient shimmer + 2.5D motif */}
                 <button
                   onClick={handleLoginClick}
                   className={`relative overflow-hidden w-full py-3.5 mt-1 text-sm font-semibold rounded-full transition-all cursor-pointer ${
@@ -371,10 +372,11 @@ export const AuthFlowManager: React.FC<AuthFlowManagerProps> = ({
                       : 'bg-slate-200 text-slate-500'
                   }`}
                 >
+                  <ButtonBgMotif kind="shield" tone={agreeTerms ? 'dark' : 'light'} colorClass="text-slate-500" placement="wide" />
                   {agreeTerms && (
                     <span className="pointer-events-none absolute inset-y-0 w-16 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer-sweep" />
                   )}
-                  <span className="relative">登录</span>
+                  <span className="relative z-10">登录</span>
                 </button>
               </div>
             </div>
@@ -402,17 +404,8 @@ export const AuthFlowManager: React.FC<AuthFlowManagerProps> = ({
 
         {currentScreen === 'register' && (
           <div className="w-full flex flex-col items-center pt-2">
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight text-center">创建账户</h1>
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight text-center">欢迎创建你的账户</h1>
             <h2 className="text-xs font-medium text-slate-500 mt-1">欢迎加入智臻源数字生态</h2>
-            <div className="mt-1.5 text-xs text-slate-500 flex items-center justify-center gap-1.5">
-              <span>已有账户?</span>
-              <button
-                onClick={() => setCurrentScreen('login')}
-                className="text-[#1D4ED8] font-semibold hover:underline cursor-pointer"
-              >
-                去登录
-              </button>
-            </div>
 
             <div className="w-full mt-4 p-1 bg-[#E8EDF5] rounded-full flex items-center border border-slate-200/70">
               <button
@@ -543,9 +536,10 @@ export const AuthFlowManager: React.FC<AuthFlowManagerProps> = ({
                     });
                   });
                 }}
-                className="w-full py-3.5 mt-1 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white text-sm font-semibold rounded-full shadow-[0_10px_24px_-6px_rgba(29,78,216,0.4)] transition-all cursor-pointer"
+                className="relative overflow-hidden w-full py-3.5 mt-1 bg-gradient-to-r from-[#1D4ED8] to-[#2563EB] text-white text-sm font-semibold rounded-full shadow-[0_10px_24px_-6px_rgba(29,78,216,0.4)] transition-all cursor-pointer"
               >
-                创建账号
+                <ButtonBgMotif kind="invite" tone="dark" placement="wide" />
+                <span className="relative z-10">创建账号</span>
               </button>
 
               <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] text-slate-500">
@@ -579,15 +573,28 @@ export const AuthFlowManager: React.FC<AuthFlowManagerProps> = ({
                   </span>
                 </label>
               </div>
+
+              <div className="pt-1 text-xs text-slate-500 flex items-center justify-center gap-1.5">
+                <span>已有账户?</span>
+                <button
+                  onClick={() => setCurrentScreen('login')}
+                  className="text-[#1D4ED8] font-semibold hover:underline cursor-pointer"
+                >
+                  去登录
+                </button>
+              </div>
             </div>
           </div>
         )}
 
         {currentScreen === 'reset_phone_key' && (
           <div className="w-full flex flex-col items-center pt-4">
-            <h1 className="text-xl font-bold text-slate-900 tracking-tight text-center mb-6">
-              重置登录密码
+            <h1 className="text-xl font-bold text-slate-900 tracking-tight text-center mb-1.5">
+              忘记密码?
             </h1>
+            <p className="text-xs text-slate-500 text-center mb-6">
+              通过手机号和密钥验证身份后重置密码
+            </p>
             <div className="w-full space-y-3.5">
               <div className="flex items-center px-4 py-3 bg-white border border-[#E2E8F0] rounded-full">
                 <Smartphone className="w-4 h-4 text-[#1D4ED8] mr-2 shrink-0" />

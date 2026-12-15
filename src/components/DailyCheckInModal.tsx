@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
-import { ArrowLeft, Check, X, CalendarCheck2, Sparkles, History } from 'lucide-react';
+import { ArrowLeft, Check, X, Sparkles, History } from 'lucide-react';
+import { IconCheckInCalendar25D, ButtonBgMotif } from './TitaniumIcons';
 
 interface DaySlot {
   day: string;
@@ -107,7 +108,7 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
       <div className="relative z-10 flex items-center justify-between px-4 pt-3 pb-2 shrink-0">
         <button
           onClick={onClose}
-          className="w-8 h-8 rounded-full bg-white/90 border border-[#DCE4F0] flex items-center justify-center text-slate-700 hover:text-[#1D4ED8] shadow-2xs cursor-pointer"
+          className="w-8 h-8 rounded-full bg-white/95 border border-white ring-1 ring-[#DCE4F0] hover:ring-[#93C5FD] flex items-center justify-center text-slate-700 hover:text-[#1D4ED8] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_10px_-4px_rgba(30,64,175,0.16)] active:scale-[0.94] transition-all cursor-pointer"
           aria-label="返回"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -115,10 +116,11 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
 
         <button
           onClick={() => setShowRecords((s) => !s)}
-          className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 border border-[#DCE4F0] text-[11px] font-semibold text-slate-700 hover:text-[#1D4ED8] shadow-2xs cursor-pointer"
+          className="relative overflow-hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 border border-white ring-1 ring-[#DCE4F0] hover:ring-[#93C5FD] text-[11px] font-semibold text-slate-700 hover:text-[#1D4ED8] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_10px_-4px_rgba(30,64,175,0.14)] active:scale-[0.96] transition-all cursor-pointer"
         >
-          <History className="w-3 h-3 text-[#1D4ED8]" />
-          <span>{showRecords ? '返回签到' : '签到记录'}</span>
+          <ButtonBgMotif kind={showRecords ? 'checkin' : 'records'} colorClass="text-[#1D4ED8]" placement="right" />
+          <History className="relative z-10 w-3 h-3 text-[#1D4ED8]" />
+          <span className="relative z-10">{showRecords ? '返回签到' : '签到记录'}</span>
         </button>
       </div>
 
@@ -167,8 +169,8 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
                 className="relative z-10 flex flex-col items-center text-center space-y-1.5"
               >
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] border border-white shadow-[0_12px_28px_-8px_rgba(29,78,216,0.28)] flex items-center justify-center text-[#1D4ED8]">
-                  <CalendarCheck2 className="w-6 h-6" />
+                <div className="relative w-13 h-13 rounded-2xl bg-gradient-to-br from-white via-[#EFF6FF] to-[#DBEAFE] border border-white ring-1 ring-[#BFDBFE]/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_28px_-8px_rgba(29,78,216,0.28)] flex items-center justify-center">
+                  <IconCheckInCalendar25D className="w-7 h-7" />
                 </div>
                 <h1 className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-[#1D4ED8] to-[#7C3AED] bg-clip-text text-transparent">
                   每日签到
@@ -209,16 +211,23 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
                         type="button"
                         onClick={() => isMakeup && handleMakeup(idx)}
                         disabled={!isMakeup}
-                        className={`w-full py-2 rounded-2xl border flex flex-col items-center gap-1.5 transition-all ${
+                        className={`relative overflow-hidden w-full py-2 rounded-2xl border border-white flex flex-col items-center gap-1.5 transition-all ${
                           isSigned
-                            ? 'bg-white border-[#BFDBFE] shadow-2xs'
+                            ? 'bg-white/95 ring-1 ring-[#BFDBFE] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_4px_10px_-6px_rgba(37,99,235,0.22)]'
                             : isMakeup
-                            ? 'bg-[#EFF6FF] border-[#93C5FD] hover:border-[#1D4ED8] cursor-pointer'
-                            : 'bg-white/60 border-slate-200/70 opacity-75'
+                            ? 'bg-[#EFF6FF] ring-1 ring-[#60A5FA] hover:ring-[#1D4ED8] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_6px_14px_-6px_rgba(29,78,216,0.3)] active:scale-[0.94] cursor-pointer'
+                            : 'bg-white/65 ring-1 ring-slate-200/70 opacity-75'
                         }`}
                       >
+                        {(isSigned || isMakeup) && (
+                          <ButtonBgMotif
+                            kind="checkin"
+                            colorClass={isSigned ? 'text-emerald-600' : 'text-[#1D4ED8]'}
+                            placement="center"
+                          />
+                        )}
                         <span
-                          className={`text-[10px] font-semibold px-1 py-0.5 rounded-md ${
+                          className={`relative z-10 text-[10px] font-semibold px-1 py-0.5 rounded-md ${
                             isSigned
                               ? 'text-[#1D4ED8]'
                               : isMakeup
@@ -229,9 +238,9 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
                           {item.day}
                         </span>
                         <span
-                          className={`w-5 h-5 rounded-full flex items-center justify-center ${
+                          className={`relative z-10 w-5 h-5 rounded-full flex items-center justify-center ${
                             isSigned
-                              ? 'bg-emerald-500 text-white'
+                              ? 'bg-emerald-500 text-white shadow-2xs'
                               : isMakeup
                               ? 'bg-[#1D4ED8]/15 text-[#1D4ED8]'
                               : 'bg-slate-200 text-slate-500'
@@ -259,19 +268,27 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
               {/* Primary Action CTA */}
               <button
                 onClick={handleSignToday}
-                className={`relative z-10 w-full py-3 rounded-full text-xs font-bold transition-all cursor-pointer shadow-xs ${
+                className={`relative z-10 overflow-hidden w-full py-3 rounded-full border border-white/35 text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] cursor-pointer ${
                   signedCount === 7
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_18px_-6px_rgba(16,185,129,0.45)]'
                     : hasCheckedToday
-                    ? 'bg-gradient-to-r from-[#2563EB] to-[#4F46E5] text-white hover:opacity-95'
-                    : 'bg-[#1D4ED8] text-white'
+                    ? 'bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#4F46E5] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_18px_-6px_rgba(29,78,216,0.48)] hover:brightness-105'
+                    : 'bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_18px_-6px_rgba(29,78,216,0.48)] hover:brightness-105'
                 }`}
               >
-                {signedCount === 7
-                  ? '本周已达成 7/7 天满签'
-                  : hasCheckedToday
-                  ? '已签到（点击补领未签日）'
-                  : '立即签到'}
+                <ButtonBgMotif kind={signedCount === 7 ? 'medal' : 'checkin'} tone="dark" placement="wide" />
+                {signedCount === 7 ? (
+                  <Check className="relative z-10 w-3.5 h-3.5 stroke-[2.5]" />
+                ) : (
+                  <Sparkles className="relative z-10 w-3.5 h-3.5" />
+                )}
+                <span className="relative z-10">
+                  {signedCount === 7
+                    ? '本周已达成 7/7 天满签'
+                    : hasCheckedToday
+                    ? '已签到'
+                    : '立即签到'}
+                </span>
               </button>
             </div>
 
@@ -291,15 +308,10 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
                   {REWARD_TIERS.map((row) => (
                     <div
                       key={row.tier}
-                      className={`px-4 py-3 flex items-center justify-between text-xs ${
-                        row.current ? 'bg-[#EFF6FF]/45' : ''
-                      }`}
+                      className="px-4 py-3 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-slate-800">{row.tier}</span>
-                        {row.current && (
-                          <span className="text-[10px] font-semibold text-[#1D4ED8]">当前等级</span>
-                        )}
                       </div>
                       <span className="font-bold text-[#1D4ED8] font-mono tabular-nums">
                         {row.usd} <span className="text-[10px] font-semibold text-slate-500">USD</span>

@@ -13,6 +13,7 @@ export const CaptchaModal: React.FC<CaptchaModalProps> = ({ isOpen, onClose, onS
   const [isDragging, setIsDragging] = useState(false);
   const [isVerified, setIsVerified] = useState(false);
   const [errorShake, setErrorShake] = useState(false);
+  const [failAttemptsLeft, setFailAttemptsLeft] = useState<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   const targetPct = 68;
@@ -23,6 +24,7 @@ export const CaptchaModal: React.FC<CaptchaModalProps> = ({ isOpen, onClose, onS
       setSliderPos(0);
       setIsVerified(false);
       setErrorShake(false);
+      setFailAttemptsLeft(null);
     }
   }, [isOpen]);
 
@@ -48,11 +50,13 @@ export const CaptchaModal: React.FC<CaptchaModalProps> = ({ isOpen, onClose, onS
 
     if (Math.abs(sliderPos - targetPct) <= tolerance) {
       setIsVerified(true);
+      setFailAttemptsLeft(null);
       setTimeout(() => {
         onSuccess();
       }, 450);
     } else {
       setErrorShake(true);
+      setFailAttemptsLeft((prev) => (prev === null ? 9 : Math.max(1, prev - 1)));
       setTimeout(() => {
         setSliderPos(0);
         setErrorShake(false);
@@ -63,16 +67,26 @@ export const CaptchaModal: React.FC<CaptchaModalProps> = ({ isOpen, onClose, onS
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-md select-none">
       <div
-        className={`relative w-full max-w-sm bg-white rounded-3xl p-5 shadow-[0_24px_60px_rgba(15,23,42,0.18)] border border-[#E2E8F0] ${
+        className={`relative w-full max-w-sm bg-white/95 backdrop-blur-xl rounded-3xl p-5 shadow-[0_24px_60px_rgba(15,23,42,0.18)] border border-white ring-1 ring-[#DCE4F0] ${
           errorShake ? 'animate-shake' : ''
         }`}
       >
+        {failAttemptsLeft !== null && (
+          <div className="mb-3 rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700 font-semibold leading-relaxed shadow-2xs">
+            <div>拼图验证失败！{failAttemptsLeft}次以后锁定当前IP:</div>
+            <div className="font-mono tabular-nums">38.179.90.29</div>
+          </div>
+        )}
+
         {/* Header */}
         <div className="flex items-center justify-between mb-3.5">
-          <span className="text-sm font-bold text-slate-900 tracking-tight">拖动下方滑块完成安全验证</span>
+          <span className="text-sm font-bold text-slate-900 tracking-tight">拖动下方滑块完成拼图</span>
           <div className="flex items-center gap-1.5">
             <button
-              onClick={() => setSliderPos(0)}
+              onClick={() => {
+                setSliderPos(0);
+                setFailAttemptsLeft(null);
+              }}
               className="p-1.5 text-slate-400 hover:text-slate-700 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
               title="刷新"
             >

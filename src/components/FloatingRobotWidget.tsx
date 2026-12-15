@@ -39,8 +39,8 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
         reply = '本月热销推荐：AURA 浓缩修护眼部精华霜（配银质导入棒）与 LUNA 精华修护面霜，金卡会员享 95 折！';
       } else if (clean.includes('物流') || clean.includes('售后')) {
         reply = '每日 16:00 前订单当天顺丰发出，支持 7 天无理由退换与正品溯源保障。';
-      } else if (clean.includes('投资') || clean.includes('共创') || clean.includes('合伙')) {
-        reply = '「智臻源」已整合全部共创计划、股权中心、VIP与团队长权益，点击即可加入并按周期自动结算至 USD 钱包。';
+      } else if (clean.includes('投资') || clean.includes('团队') || clean.includes('股权')) {
+        reply = '「智臻源」已整合项目、拼团、能量豆、VIP中心、我的团队、我的投资、股权中心与成为团队长。';
       }
       setMiniMessages((prev) => [...prev, { from: 'bot', text: reply, time: timeStr }]);
     }, 380);
