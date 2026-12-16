@@ -18,7 +18,7 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
   >([
     {
       from: 'bot',
-      text: 'Hi！我是智臻源「小臻管家」，找好物、兑金元宝、查订单或咨询项目都能随时问我~',
+      text: 'Hi！我是智臻源「小臻管家」，找好物、兑金币、查订单或咨询项目都能随时问我~',
       time: '在线',
     },
   ]);
@@ -33,8 +33,8 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
 
     setTimeout(() => {
       let reply = '收到！专属人工客服已为您接入，请描述您的订单号或商品问题，我将第一时间为您处理。';
-      if (clean.includes('元宝')) {
-        reply = '金元宝可在「首页」1:1 兑换账户现金余额，每日签到还能额外领 +5.00 金元宝！';
+      if (clean.includes('金币') || clean.includes('元宝')) {
+        reply = '金币可在「首页」1:1 兑换账户现金余额，每日签到还能额外领 +5.00 金币！';
       } else if (clean.includes('推荐') || clean.includes('好物')) {
         reply = '本月热销推荐：AURA 浓缩修护眼部精华霜（配银质导入棒）与 LUNA 精华修护面霜，金卡会员享 95 折！';
       } else if (clean.includes('物流') || clean.includes('售后')) {
@@ -103,7 +103,7 @@ export const FloatingRobotWidget: React.FC<FloatingRobotWidgetProps> = ({
 
             {/* Quick Mall Chips */}
             <div className="px-3 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              {['严选好物推荐', '元宝怎么兑?', '物流与售后', '转人工专席'].map((chip) => (
+              {['严选好物推荐', '金币怎么兑?', '物流与售后', '转人工专席'].map((chip) => (
                 <button
                   key={chip}
                   onClick={() => sendQuick(chip)}

@@ -161,11 +161,11 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
 
   const handleOpenExchangeConfirm = () => {
     if (parsedExchangeAmt <= 0) {
-      onShowToast('请输入兑换金元宝数量');
+      onShowToast('请输入兑换金币数量');
       return;
     }
     if (parsedExchangeAmt > goldIngots) {
-      onShowToast('可用金元宝数量不足');
+      onShowToast('可用金币数量不足');
       return;
     }
     setPayPwdDigits([]);
@@ -205,8 +205,8 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
   };
 
   const titleMap: Record<Exclude<MallSubPage, null>, string> = {
-    ingotExchange: '金元宝兑换现金',
-    ingotRecords: '金元宝明细',
+    ingotExchange: '金币兑换现金',
+    ingotRecords: '金币明细',
     allCategories: '全部分类',
     favorites: '我的收藏',
     orders: '我的订单',
@@ -271,7 +271,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
             className="relative overflow-hidden px-3 py-1 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] border border-white/30 text-white text-[11px] font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_6px_14px_-5px_rgba(29,78,216,0.45)] active:scale-[0.96] transition-all cursor-pointer"
           >
             <ButtonBgMotif kind="records" tone="dark" placement="right" />
-            <span className="relative z-10">金元宝明细</span>
+            <span className="relative z-10">金币明细</span>
           </button>
         ) : (
           <div className="w-8" />
@@ -288,7 +288,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
             {/* Available Ingots Balance Card */}
             <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#DCE7FF] via-[#F2F6FF] to-[#FFF4DB] border border-white ring-1 ring-[#BFDBFE]/80 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_28px_-12px_rgba(37,99,235,0.25)] flex items-center justify-between">
               <div className="space-y-1">
-                <div className="text-xs font-semibold text-slate-600">我的可用金元宝</div>
+                <div className="text-xs font-semibold text-slate-600">我的可用金币</div>
                 <div className="text-3xl font-extrabold tracking-tight text-slate-900 font-mono tabular-nums">
                   {goldIngots.toFixed(2)}
                 </div>
@@ -316,7 +316,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
                   min={0}
                   value={exchangeInput}
                   onChange={(e) => setExchangeInput(e.target.value)}
-                  placeholder="请输入金元宝数量"
+                  placeholder="请输入金币数量"
                   className="w-full text-lg font-extrabold text-slate-900 placeholder:text-sm placeholder:font-medium placeholder:text-slate-400 bg-transparent focus:outline-none font-mono tabular-nums"
                 />
               </div>
@@ -350,7 +350,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
             {/* Rules Card */}
             <div className="bg-white/95 rounded-2xl border border-white ring-1 ring-[#E2E8F2] p-4 shadow-2xs space-y-1.5">
               <div className="text-xs font-bold text-slate-900">兑换规则</div>
-              <p className="text-xs text-slate-500 tabular-nums">— 5金元宝=1USD</p>
+              <p className="text-xs text-slate-500 tabular-nums">— 5金币=1USD</p>
             </div>
           </div>
         )}
@@ -489,7 +489,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
                     </div>
                     <div className="flex items-center justify-between pt-1.5">
                       <span className="text-xs font-extrabold text-[#1D4ED8] font-mono tabular-nums">
-                        {p.price.toFixed(0)} 金元宝
+                        {p.price.toFixed(0)} 金币
                       </span>
                       <button
                         type="button"
@@ -548,7 +548,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
                       </h3>
                     </div>
                     <div className="text-xs font-extrabold text-[#1D4ED8] font-mono tabular-nums pt-1.5">
-                      {p.price.toFixed(0)} 金元宝
+                      {p.price.toFixed(0)} 金币
                     </div>
                   </div>
                 ))}
@@ -616,7 +616,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
                           {ord.skuName} × {ord.quantity}
                         </span>
                         <div className="text-xs font-bold text-slate-900 mt-0.5 font-mono tabular-nums">
-                          实付: {ord.total.toFixed(0)} 金元宝
+                          实付: {ord.total.toFixed(0)} 金币
                         </div>
                       </div>
                     </div>
@@ -698,7 +698,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
                         x{item.quantity}
                       </span>
                       <span className="text-sm font-extrabold text-[#1D4ED8] font-mono tabular-nums">
-                        {(item.sku.price * item.quantity).toFixed(0)} 金元宝
+                        {(item.sku.price * item.quantity).toFixed(0)} 金币
                       </span>
                     </div>
                   </div>
@@ -868,7 +868,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
             <span className="text-xl font-extrabold text-[#1D4ED8] font-mono tabular-nums">
               {checkoutTotal.toFixed(0)}
             </span>
-            <span className="text-xs font-bold text-slate-700">金元宝</span>
+            <span className="text-xs font-bold text-slate-700">金币</span>
           </div>
           <button
             type="button"
@@ -883,7 +883,7 @@ export const MallSubPagesModal: React.FC<MallSubPagesModalProps> = ({
             className="relative overflow-hidden px-6 py-2.5 rounded-full bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#0284C7] text-white text-xs font-bold shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_18px_-6px_rgba(29,78,216,0.48)] hover:brightness-105 active:scale-[0.98] transition-all cursor-pointer"
           >
             <ButtonBgMotif kind="treasure" tone="dark" placement="wide" />
-            <span className="relative z-10">金元宝兑换</span>
+            <span className="relative z-10">金币兑换</span>
           </button>
         </div>
       )}

@@ -111,13 +111,13 @@ interface MallScreenProps {
 }
 
 export type BottomTab = 'home' | 'hub' | 'cart' | 'profile';
-type MallPrimaryGroup = '全部' | '日化护肤' | '轻奢百货' | '智能科技' | '元宝兑换';
+type MallPrimaryGroup = '全部' | '日化护肤' | '轻奢百货' | '智能科技' | '金币兑换';
 
 const MALL_GROUPS: Array<{ id: MallPrimaryGroup; label: string; subs: string[] }> = [
   {
     id: '全部',
     label: '全部严选',
-    subs: ['全部', '眼部护理', '面部修护', '净颜洁肤', '轻奢箱包', 'AI 算力终端', '元宝好礼'],
+    subs: ['全部', '眼部护理', '面部修护', '净颜洁肤', '轻奢箱包', 'AI 算力终端', '金币好礼'],
   },
   {
     id: '日化护肤',
@@ -135,9 +135,9 @@ const MALL_GROUPS: Array<{ id: MallPrimaryGroup; label: string; subs: string[] }
     subs: ['全部', 'AI 算力终端'],
   },
   {
-    id: '元宝兑换',
-    label: '元宝兑换',
-    subs: ['全部', '元宝好礼'],
+    id: '金币兑换',
+    label: '金币兑换',
+    subs: ['全部', '金币好礼'],
   },
 ];
 
@@ -164,7 +164,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
 
   // Tab 2 (购物车 - 分级商城选单 & 购物袋) state
   const [cartViewMode, setCartViewMode] = useState<'menu' | 'bag'>('menu');
-  const [cartCurrencyFilter, setCartCurrencyFilter] = useState<CartCurrencyFilter>('金元宝');
+  const [cartCurrencyFilter, setCartCurrencyFilter] = useState<CartCurrencyFilter>('金币');
   const [mallPrimaryGroup, setMallPrimaryGroup] = useState<MallPrimaryGroup>('全部');
   const [mallSubCategory, setMallSubCategory] = useState<string>('全部');
   const [searchQuery, setSearchQuery] = useState('');
@@ -249,7 +249,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
       const matchPrimary =
         mallPrimaryGroup === '全部' ||
         p.mallGroup === mallPrimaryGroup ||
-        (mallPrimaryGroup === '元宝兑换' && typeof p.ingotPrice === 'number');
+        (mallPrimaryGroup === '金币兑换' && typeof p.ingotPrice === 'number');
       const matchSub = mallSubCategory === '全部' || p.subCategory === mallSubCategory;
       const matchSearch =
         !searchQuery ||
@@ -274,7 +274,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
 
   const filteredCart = useMemo(() => {
     return cart.filter((item) => {
-      if (cartCurrencyFilter === '金元宝') {
+      if (cartCurrencyFilter === '金币') {
         return typeof item.product.ingotPrice === 'number';
       }
       if (cartCurrencyFilter === '现金') {
@@ -438,7 +438,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
               onClick={() =>
                 setInfoModal({
                   title: '平台最新提示公告',
-                  body: '1. 底部「购物车」已升级为分级商城选单，支持金元宝 1:1 兑换余额与金卡 95 折；\n2. 「智臻源」整合了项目、拼团、能量豆、股权中心、VIP中心、我的团队、我的投资与成为团队长；\n3. 每日连续签到 7 天最高可领 50 USD 现金奖励！',
+                  body: '1. 底部「购物车」已升级为分级商城选单，支持金币 1:1 兑换余额与金卡 95 折；\n2. 「智臻源」整合了项目、拼团、能量豆、股权中心、VIP中心、我的团队、我的投资与成为团队长；\n3. 每日连续签到 7 天最高可领 50 USD 现金奖励！',
                 })
               }
               className="group relative w-full flex items-center gap-2 px-3 py-1.5 bg-white/85 backdrop-blur-md border border-white ring-1 ring-[#DCE4F0] hover:ring-[#93C5FD] rounded-xl text-xs text-slate-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_6px_14px_-10px_rgba(29,78,216,0.28)] active:scale-[0.99] transition-all cursor-pointer overflow-hidden"
@@ -623,7 +623,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                     </div>
                     <div className="flex items-center justify-between pt-1.5">
                       <span className="text-xs font-bold text-[#1D4ED8] font-mono tabular-nums">
-                        {p.price.toFixed(0)} 金元宝
+                        {p.price.toFixed(0)} 金币
                       </span>
                       <button
                         onClick={(e) => {
@@ -804,7 +804,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
               <div className="relative z-10 px-4 pt-3 pb-1 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <BrandLogo size="sm" />
-                  <span className="text-xs font-extrabold text-slate-900">元宝商城</span>
+                  <span className="text-xs font-extrabold text-slate-900">臻享商城</span>
                 </div>
                 <button
                   onClick={() => setMallSubPage('allCategories')}
@@ -818,7 +818,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
 
               <div className="relative z-10 px-4 pt-1.5 pb-3 flex items-end justify-between">
                 <div>
-                  <span className="text-[11px] font-medium text-slate-600">我的金元宝</span>
+                  <span className="text-[11px] font-medium text-slate-600">我的金币</span>
                   <div className="flex items-baseline gap-1 mt-0.5">
                     <span className="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-slate-900 via-[#1D4ED8] to-[#7C3AED] bg-clip-text text-transparent tabular-nums">
                       {goldIngots.toFixed(2)}
@@ -832,7 +832,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                 >
                   <ButtonBgMotif kind="treasure" tone="dark" placement="wide" />
                   <ArrowRightLeft className="relative z-10 w-3 h-3" />
-                  <span className="relative z-10">金元宝可兑换现金 · 去兑换</span>
+                  <span className="relative z-10">金币可兑换现金 · 去兑换</span>
                   <ChevronRight className="relative z-10 w-3 h-3" />
                 </button>
               </div>
@@ -988,7 +988,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                   {MALL_GROUPS.map((group) => {
                     const groupMotif: ButtonMotifKind =
-                      group.id === '元宝兑换'
+                      group.id === '金币兑换'
                         ? 'treasure'
                         : group.id === '智能科技'
                         ? 'equity'
@@ -1033,7 +1033,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                       >
                         {mallSubCategory === sub && (
                           <ButtonBgMotif
-                            kind={sub === '元宝好礼' ? 'treasure' : 'ticket'}
+                            kind={sub === '金币好礼' ? 'treasure' : 'ticket'}
                             colorClass="text-[#1D4ED8]"
                             placement="right"
                           />
@@ -1087,7 +1087,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                               <div className="flex items-end justify-between pt-1.5">
                                 <div>
                                   <div className="text-xs font-extrabold text-[#1D4ED8] font-mono tabular-nums">
-                                    {p.price.toFixed(0)} <span className="text-[10px] font-semibold">金元宝</span>
+                                    {p.price.toFixed(0)} <span className="text-[10px] font-semibold">金币</span>
                                   </div>
                                 </div>
                                 <button
@@ -1113,9 +1113,9 @@ export const MallScreen: React.FC<MallScreenProps> = ({
             ) : (
               /* Cart Bag & Checkout View (IMG_1392) */
               <div className="space-y-3">
-                {/* 3 Currency Filter Pills: 金元宝 | 现金 | 金元宝/现金 */}
+                {/* 3 Currency Filter Pills: 金币 | 现金 | 金币/现金 */}
                 <div className="grid grid-cols-3 p-1 bg-white/90 rounded-full border border-white ring-1 ring-[#DCE4F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]">
-                  {(['金元宝', '现金', '金元宝/现金'] as const).map((tab) => {
+                  {(['金币', '现金', '金币/现金'] as const).map((tab) => {
                     const active = cartCurrencyFilter === tab;
                     return (
                       <button
@@ -1211,7 +1211,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                             <span className="text-[10px] text-slate-500 block mt-0.5">{item.sku.name}</span>
                             <div className="flex items-center justify-between mt-2">
                               <span className="text-xs font-extrabold text-[#1D4ED8] font-mono tabular-nums">
-                                {(item.sku.price * item.quantity).toFixed(0)} 金元宝
+                                {(item.sku.price * item.quantity).toFixed(0)} 金币
                               </span>
                               <div className="flex items-center gap-1.5 bg-[#F1F5FA] rounded-full p-0.5 border border-white ring-1 ring-[#DCE4F0] shadow-2xs">
                                 <button
@@ -1250,7 +1250,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                       <div>
                         <span className="text-[10px] text-slate-500">已选 {selectedCartCount} 件合计</span>
                         <div className="text-lg font-extrabold text-[#1D4ED8] font-mono tabular-nums">
-                          {cartTotal.toFixed(0)} 金元宝
+                          {cartTotal.toFixed(0)} 金币
                         </div>
                       </div>
                       <button
@@ -1914,12 +1914,12 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                     onClick={() =>
                       setInfoModal({
                         title: '说明',
-                        body: '1 金元宝有什么用途?\n金元宝可以在商城里面兑换您喜欢的商品，具体的兑换价格和规则请前往商城查看。\n2 如何获得金元宝?\n投资对应项目可以获得对应的金元宝，具体赠送数量请查看项目详情。',
+                        body: '1 金币有什么用途?\n金币可以在商城里面兑换您喜欢的商品，具体的兑换价格和规则请前往商城查看。\n2 如何获得金币?\n投资对应项目可以获得对应的金币，具体赠送数量请查看项目详情。',
                       })
                     }
                     className="inline-flex items-center gap-0.5 px-1.5 py-0.5 -ml-1.5 rounded-full hover:bg-white/70 text-[10.5px] text-slate-500 hover:text-[#1D4ED8] whitespace-nowrap active:scale-95 transition-all cursor-pointer"
                   >
-                    <span>我的金元宝</span>
+                    <span>我的金币</span>
                     <HelpCircle className="w-3 h-3 text-slate-400 shrink-0" />
                   </button>
                   <div className="text-sm font-bold text-slate-900 font-mono tabular-nums mt-0.5">
@@ -2309,7 +2309,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
             </div>
             <div>
               <span className="text-[11px] font-bold text-slate-900 font-mono tabular-nums">
-                {cartTotal.toFixed(2)} 金元宝
+                {cartTotal.toFixed(2)} 金币
               </span>
               <span className="text-[10px] text-slate-500 ml-1.5 tabular-nums">已选 {selectedCartCount} 件</span>
             </div>
@@ -2455,7 +2455,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                   <span className="text-2xl font-extrabold">
                     {(selectedProduct.skus[selectedSkuIdx]?.price || selectedProduct.price).toFixed(0)}
                   </span>
-                  <span className="text-sm font-bold">金元宝</span>
+                  <span className="text-sm font-bold">金币</span>
                 </div>
               </div>
 
@@ -2497,7 +2497,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
                         }`}
                       >
                         <span>{sku.name}</span>
-                        <span className="font-mono tabular-nums">{sku.price.toFixed(0)} 金元宝</span>
+                        <span className="font-mono tabular-nums">{sku.price.toFixed(0)} 金币</span>
                       </button>
                     ))}
                   </div>
@@ -2508,10 +2508,10 @@ export const MallScreen: React.FC<MallScreenProps> = ({
               <div className="bg-white rounded-2xl border border-[#E5EAF1] p-4 shadow-2xs space-y-2">
                 <h4 className="text-xs font-bold text-slate-900">兑换规则</h4>
                 <div className="space-y-1 text-[11px] text-slate-600 leading-relaxed">
-                  <p>1、金元宝兑换商品的订单审核时间为24小时内（包括投资自动赠送的商品以及抽奖中奖商品）</p>
-                  <p>2、金元宝兑换商品的发货时间为72小时内（包括投资自动赠送的商品以及抽奖中奖商品）</p>
+                  <p>1、金币兑换商品的订单审核时间为24小时内（包括投资自动赠送的商品以及抽奖中奖商品）</p>
+                  <p>2、金币兑换商品的发货时间为72小时内（包括投资自动赠送的商品以及抽奖中奖商品）</p>
                   <p>3、订单的审核结果或者快递物流信息请在约定时间后查看“兑换记录”</p>
-                  <p>4、如商品缺货导致兑换失败的积分会原路退回到您的金元宝余额中</p>
+                  <p>4、如商品缺货导致兑换失败的积分会原路退回到您的金币余额中</p>
                   <p>5、订单审核成功的发货时间节假日顺延，请耐心等待物流信息更新</p>
                 </div>
               </div>
@@ -2907,7 +2907,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
             setIngotLedger((prev) => [
               {
                 id: `ingot-${Date.now()}`,
-                title: '商城兑换商品扣除金元宝（个金元宝）',
+                title: '商城兑换商品扣除金币（个金币）',
                 date: '2026-12-14 19:20:00',
                 monthLabel: '2026年12月',
                 amount: -totalCost,
@@ -2975,7 +2975,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
           setIngotLedger((prev) => [
             {
               id: `ingot-${Date.now()}`,
-              title: '金元宝兑换现金（个金元宝）',
+              title: '金币兑换现金（个金币）',
               date: '2026-12-14 19:22:00',
               monthLabel: '2026年12月',
               amount: -ingots,
@@ -2984,7 +2984,7 @@ export const MallScreen: React.FC<MallScreenProps> = ({
             },
             ...prev,
           ]);
-          showToast(`已将 ${ingots} 金元宝兑换为 ${usd.toFixed(2)} USD`);
+          showToast(`已将 ${ingots} 金币兑换为 ${usd.toFixed(2)} USD`);
         }}
       />
     </div>

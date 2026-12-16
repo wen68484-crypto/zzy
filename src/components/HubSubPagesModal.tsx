@@ -130,7 +130,7 @@ const VIP_TIERS: VipTierSpec[] = [
       { label: '升级后一次性奖励', value: '1200 USD' },
       { label: '管道收益', value: '一级 15% 二级 10%', hasHelp: true },
       { label: '每月补签次数', value: '9 次', hasHelp: true },
-      { label: '金元宝奖励', value: '1288 金元宝' },
+      { label: '金币奖励', value: '1288 金币' },
     ],
     conditions: [
       { label: '条件一', value: '直推在投会员 40 人' },
@@ -146,7 +146,7 @@ const VIP_TIERS: VipTierSpec[] = [
       { label: '升级后一次性奖励', value: '2400 USD' },
       { label: '管道收益', value: '一级 15% 二级 10%', hasHelp: true },
       { label: '每月补签次数', value: '13 次', hasHelp: true },
-      { label: '金元宝奖励', value: '2088 金元宝' },
+      { label: '金币奖励', value: '2088 金币' },
     ],
     conditions: [
       { label: '条件一', value: '直推在投会员 60 人' },
@@ -162,7 +162,7 @@ const VIP_TIERS: VipTierSpec[] = [
       { label: '升级后一次性奖励', value: '4500 USD' },
       { label: '管道收益', value: '一级 15% 二级 10%', hasHelp: true },
       { label: '每月补签次数', value: '15 次', hasHelp: true },
-      { label: '金元宝奖励', value: '3988 金元宝' },
+      { label: '金币奖励', value: '3988 金币' },
       { label: '实物商品奖励', value: '海蓝之谜璀璨泡沫洁面乳 125ml' },
     ],
     conditions: [

@@ -13,7 +13,7 @@ export interface Product {
   model: string;
   category: 'processor' | 'devboard' | 'sensor' | 'power' | 'module';
   categoryLabel: string;
-  mallGroup?: '日化护肤' | '轻奢百货' | '智能科技' | '元宝兑换';
+  mallGroup?: '日化护肤' | '轻奢百货' | '智能科技' | '金币兑换';
   subCategory?: string;
   ingotPrice?: number;
   price: number;
@@ -85,7 +85,7 @@ export interface UserProfile {
 }
 
 export type OrderStatusFilter = '全部' | '待发货' | '待收货' | '交易完成' | '交易失败';
-export type CartCurrencyFilter = '金元宝' | '现金' | '金元宝/现金';
+export type CartCurrencyFilter = '金币' | '现金' | '金币/现金';
 export type AllCategoryFilter = '全部' | '商品' | '日化用品' | '奖励商品';
 
 export interface IngotLedgerEntry {

@@ -43,9 +43,9 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
   const [hasCheckedToday, setHasCheckedToday] = useState(true);
   const [showRecords, setShowRecords] = useState(false);
   const [records, setRecords] = useState<Array<{ date: string; label: string; reward: string }>>([
-    { date: '2026-12-13', label: '周日 · 每日签到', reward: '+5.00 金元宝' },
-    { date: '2026-12-12', label: '周六 · 每日签到', reward: '+5.00 金元宝' },
-    { date: '2026-12-11', label: '周五 · 每日签到', reward: '+5.00 金元宝' },
+    { date: '2026-12-13', label: '周日 · 每日签到', reward: '+5.00 金币' },
+    { date: '2026-12-12', label: '周六 · 每日签到', reward: '+5.00 金币' },
+    { date: '2026-12-11', label: '周五 · 每日签到', reward: '+5.00 金币' },
   ]);
 
   if (!isOpen) return null;
@@ -58,10 +58,10 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
     const next = days.map((d, i) => (i === idx ? { ...d, status: 'signed' as const } : d));
     setDays(next);
     setRecords((prev) => [
-      { date: '2026-12-10', label: `${target.day} · 补签成功`, reward: '+5.00 金元宝' },
+      { date: '2026-12-10', label: `${target.day} · 补签成功`, reward: '+5.00 金币' },
       ...prev,
     ]);
-    onRewardIngots(5, `${target.day}补签成功！+5.00 金元宝已入账`);
+    onRewardIngots(5, `${target.day}补签成功！+5.00 金币已入账`);
     const newStreak = next.filter((d) => d.status === 'signed').length;
     if (newStreak === 7) {
       onRewardCash(10, '连续签到 7 天达成！$10.00 USD 奖励已发至可用余额');
@@ -76,21 +76,21 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
         const next = days.map((d, i) => (i === nextMissedIdx ? { ...d, status: 'signed' as const } : d));
         setDays(next);
         setRecords((prev) => [
-          { date: '2026-12-13', label: `${days[nextMissedIdx].day} · 补签打卡`, reward: '+5.00 金元宝' },
+          { date: '2026-12-13', label: `${days[nextMissedIdx].day} · 补签打卡`, reward: '+5.00 金币' },
           ...prev,
         ]);
         const newStreak = next.filter((d) => d.status === 'signed').length;
         if (newStreak === 7) {
           onRewardCash(10, '连续签到 7 天达成！$10.00 USD 已发至可用余额');
         } else {
-          onRewardIngots(5, `连续签到进度 ${newStreak}/7 天，+5.00 金元宝已到账`);
+          onRewardIngots(5, `连续签到进度 ${newStreak}/7 天，+5.00 金币已到账`);
         }
       }
       return;
     }
 
     setHasCheckedToday(true);
-    onRewardIngots(5, '今日签到成功！+5.00 金元宝已到账');
+    onRewardIngots(5, '今日签到成功！+5.00 金币已到账');
   };
 
   return (
@@ -176,7 +176,7 @@ export const DailyCheckInModal: React.FC<DailyCheckInModalProps> = ({
                   每日签到
                 </h1>
                 <p className="text-[11px] font-medium text-slate-500">
-                  每天领金元宝 · 满 7 天领现金奖励
+                  每天领金币 · 满 7 天领现金奖励
                 </p>
               </motion.div>
             </div>

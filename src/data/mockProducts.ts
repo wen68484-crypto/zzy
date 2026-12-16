@@ -155,7 +155,7 @@ export const MALL_PRODUCTS: Product[] = [
     stock: 120,
     salesCount: 980,
     rating: 5.0,
-    tags: ['高定典藏', '金元宝兑换', '礼盒包装'],
+    tags: ['高定典藏', '金币兑换', '礼盒包装'],
     specs: {
       package: '100ml 玻璃香氛瓶',
     },
@@ -239,7 +239,7 @@ export const MALL_PRODUCTS: Product[] = [
     stock: 85,
     salesCount: 890,
     rating: 4.9,
-    tags: ['意大利头层牛皮', '支持元宝抵扣'],
+    tags: ['意大利头层牛皮', '支持金币抵扣'],
     specs: {
       package: '防尘布袋 + 礼品硬盒',
     },
@@ -285,8 +285,8 @@ export const MALL_PRODUCTS: Product[] = [
     model: 'QS-ENV-2026',
     category: 'sensor',
     categoryLabel: '奖励商品',
-    mallGroup: '元宝兑换',
-    subCategory: '元宝好礼',
+    mallGroup: '金币兑换',
+    subCategory: '金币好礼',
     ingotPrice: 80,
     price: 580.0,
     originalPrice: 720.0,
@@ -296,7 +296,7 @@ export const MALL_PRODUCTS: Product[] = [
     stock: 210,
     salesCount: 1150,
     rating: 4.8,
-    tags: ['80 金元宝可兑', '空气/温湿度'],
+    tags: ['80 金币可兑', '空气/温湿度'],
     specs: {
       package: '精装仪体 + 磁吸底座',
     },
@@ -305,7 +305,7 @@ export const MALL_PRODUCTS: Product[] = [
       { id: 'sku-qs-2', name: '双机互联套装', price: 1080.0, stock: 50, packageType: '双机装' },
     ],
     description:
-      '高精度多维传感器阵列，实时监测室内 PM2.5、TVOC 与温湿度曲线，支持金元宝抵扣兑换。',
+      '高精度多维传感器阵列，实时监测室内 PM2.5、TVOC 与温湿度曲线，支持金币抵扣兑换。',
   },
 ];
 
@@ -461,7 +461,7 @@ export const INITIAL_SHIPPING_ADDRESSES: ShippingAddress[] = [
 export const INITIAL_INGOT_LEDGER = [
   {
     id: 'ingot-1',
-    title: '充值成功奖励金元宝（个金元宝）',
+    title: '充值成功奖励金币（个金币）',
     date: '2026-12-14 16:54:23',
     monthLabel: '2026年12月',
     amount: 50,
@@ -470,7 +470,7 @@ export const INITIAL_INGOT_LEDGER = [
   },
   {
     id: 'ingot-2',
-    title: '抽奖扣除金元宝（个金元宝）',
+    title: '抽奖扣除金币（个金币）',
     date: '2026-12-12 09:48:26',
     monthLabel: '2026年12月',
     amount: -5,
@@ -479,7 +479,7 @@ export const INITIAL_INGOT_LEDGER = [
   },
   {
     id: 'ingot-3',
-    title: '成功购买(金卡)，获得金元宝（个金元宝）',
+    title: '成功购买(金卡)，获得金币（个金币）',
     date: '2026-12-12 09:47:55',
     monthLabel: '2026年12月',
     amount: 70,
@@ -488,7 +488,7 @@ export const INITIAL_INGOT_LEDGER = [
   },
   {
     id: 'ingot-4',
-    title: '成功购买(银卡)，获得金元宝（个金元宝）',
+    title: '成功购买(银卡)，获得金币（个金币）',
     date: '2026-12-11 01:21:46',
     monthLabel: '2026年12月',
     amount: 22,

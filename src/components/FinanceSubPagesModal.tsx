@@ -403,8 +403,8 @@ export const FinanceSubPagesModal: React.FC<FinanceSubPagesModalProps> = ({
                 { label: '综合提现(USD)', value: '0.00', motif: 'withdraw' as ButtonMotifKind, hasArrow: true, onClick: () => onNavigateFinance('transactions', '奖券明细') },
                 { label: '待收分红(USD)', value: '0.00', motif: 'records' as ButtonMotifKind },
                 { label: '已收分红(USD)', value: '0.00', motif: 'medal' as ButtonMotifKind },
-                { label: '可用金元宝(个)', value: String(Math.round(goldIngots)), motif: 'treasure' as ButtonMotifKind, isIngot: true },
-                { label: '已用金元宝(个)', value: String(usedGoldIngots), motif: 'treasure' as ButtonMotifKind, isIngot: true },
+                { label: '可用金币(个)', value: String(Math.round(goldIngots)), motif: 'treasure' as ButtonMotifKind, isIngot: true },
+                { label: '已用金币(个)', value: String(usedGoldIngots), motif: 'treasure' as ButtonMotifKind, isIngot: true },
                 { label: '综合充值(USD)', value: '50000.00', motif: 'deposit' as ButtonMotifKind, hasArrow: true, onClick: () => onNavigateFinance('recharge') },
                 { label: '累计收益(USD)', value: totalIncomeUsd.toFixed(2), motif: 'chart' as ButtonMotifKind },
                 { label: '余额宝余额(USD)', value: '0.00', motif: 'treasure' as ButtonMotifKind },
@@ -1164,7 +1164,7 @@ export const FinanceSubPagesModal: React.FC<FinanceSubPagesModalProps> = ({
                     return (
                       <button
                         key="go"
-                        onClick={() => onShowToast('今日剩余抽奖次数为 0，升级 VIP 或使用金元宝可获取次数')}
+                        onClick={() => onShowToast('今日剩余抽奖次数为 0，升级 VIP 或使用金币可获取次数')}
                         className="relative overflow-hidden col-span-2 row-span-2 rounded-2xl bg-gradient-to-br from-[#2563EB] via-[#1D4ED8] to-[#0284C7] border border-white/50 ring-2 ring-[#93C5FD]/60 text-white font-extrabold text-xl shadow-[inset_0_2px_0_rgba(255,255,255,0.55),0_12px_24px_-8px_rgba(29,78,216,0.55)] flex flex-col items-center justify-center gap-0.5 cursor-pointer hover:brightness-105 active:scale-[0.95] transition-all"
                       >
                         <ButtonBgMotif kind="lottery" tone="dark" placement="wide" />
@@ -1189,7 +1189,7 @@ export const FinanceSubPagesModal: React.FC<FinanceSubPagesModalProps> = ({
               <div className="text-center">
                 <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-white/95 border border-white ring-1 ring-[#DCE4F0] shadow-[inset_0_1px_0_rgba(255,255,255,0.95)] text-xs font-bold text-slate-800 tabular-nums">
                   <IconGoldIngot25D className="w-4 h-4" />
-                  <span>可用金元宝：{Math.round(goldIngots)}</span>
+                  <span>可用金币：{Math.round(goldIngots)}</span>
                 </span>
               </div>
             </div>
